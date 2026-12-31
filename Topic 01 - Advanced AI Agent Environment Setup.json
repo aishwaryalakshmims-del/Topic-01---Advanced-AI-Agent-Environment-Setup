@@ -1,0 +1,95 @@
+{
+  "name": "Topic 01 - Advanced AI Agent Environment Setup",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        -96
+      ],
+      "id": "d1b16886-93ce-4c2f-8d53-cb1d25032823",
+      "name": "When chat message received",
+      "webhookId": "ae606f28-15d0-43d5-82b4-bebd53ef6b18"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful AI assistant.\nFollow the user's instructions carefully.\nProvide clear, concise, and accurate responses.\nWhen asked to respond in one sentence, provide exactly one sentence."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -16,
+        -96
+      ],
+      "id": "497ac35c-79db-4d9c-adea-43a927aaf678",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {
+          "maxOutputTokens": 500,
+          "temperature": 0,
+          "topK": 32,
+          "topP": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        112
+      ],
+      "id": "c7fb226d-a437-4cad-94e9-39f071c3f1cc",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YRwAv78SpFJGoNOR",
+          "name": "Topic 01 - Gemini API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3dcfda01-3c63-4cc7-8ee0-67b933ceb87d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "447140d2993f5b5e3041ed93f60514d765dd981075f49ceacbe00ea5248412e3"
+  },
+  "id": "Oz2JvIU8BYah03Hd",
+  "tags": []
+}
